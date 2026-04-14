@@ -1,0 +1,423 @@
+/* --- 1. Global Variables --- */
+:root {
+  --main-purple: #6f42c1;
+  --glow-color: rgba(111, 66, 193, 0.4);
+  --bg-body: #f8fafc;
+  --white: #ffffff;
+  --text-muted: #6c757d;
+  --hover-gray: rgba(108, 117, 125, 0.1);
+  --users: #1a66fe;
+  --star: #ff8800;
+  --emergency: #ee002b;
+  --favourites: #fff8ec;
+  --emergency-background: #fef2f2;
+  --text-secColor: #4a5565;
+  --favTextbg: #f9fafb;
+  --favTextbgHover: #fffbeb;
+  --phoneColor: #198754;
+  --emergncyHover: #fff1f2;
+}
+
+body {
+  background-color: var(--bg-body);
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  padding-top: 90px;
+}
+
+/* --- 2. Navbar & Brand --- */
+.navbar {
+  background-color: var(--white) !important;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.text-purple {
+  color: var(--main-purple) !important;
+}
+
+.brand-text h3 {
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+/* --- 3. Logo Glow Effect --- */
+.logo-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.logo-icon {
+  width: 45px;
+  height: 45px;
+  background-color: var(--main-purple);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  position: relative;
+  z-index: 1;
+  transition: all 0.4s ease;
+}
+
+.logo-icon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--main-purple);
+  border-radius: 12px;
+  filter: blur(15px);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.4s ease;
+}
+
+.site-logo:hover .logo-icon::before {
+  opacity: 0.5;
+}
+
+/* --- 4. Interactive Elements (Icons & Buttons) --- */
+.btn-purple {
+  background-color: var(--main-purple);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(111, 66, 193, 0.2);
+  transition: all 0.3s ease;
+}
+
+.btn-purple:hover {
+  background-color: #5a2eb0;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(111, 66, 193, 0.3);
+}
+
+#updateBtn:hover {
+  background-color: #f59e0b !important;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(111, 66, 193, 0.3);
+}
+
+#navIcons i {
+  cursor: pointer;
+  color: var(--text-muted);
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20%;
+  margin: 0 5px;
+  transition: all 0.3s ease;
+}
+
+#navIcons i:hover {
+  color: #364153;
+  background-color: var(--hover-gray);
+  transform: scale(1.1);
+}
+
+/* --- 5. Profile Image --- */
+.profile-img-wrapper {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  background: white;
+  cursor: pointer;
+  margin-left: 10px;
+  transition: transform 0.3s ease;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 30%;
+  object-fit: cover;
+}
+
+.profile-img-wrapper:hover {
+  transform: scale(1.08);
+}
+
+/* Favorite label */
+label[for="favoriteCheck"]:has(input:checked) span {
+  color: var(--star) !important;
+}
+
+/* Emergency label */
+label[for="emergencyCheck"]:has(input:checked) span {
+  color: var(--emergency) !important;
+}
+
+/* --- 6. Counters & Icons --- */
+/* الستايل ده بيأثر بس على الأيقونات جوا counters */
+.counters .fa-users,
+.counters .fa-star,
+.counters .fa-heart-pulse {
+  width: 40px;
+  height: 40px;
+  background-color: var(--users);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.4s ease;
+}
+
+.counters .fa-star {
+  background-color: var(--star);
+}
+
+.counters .fa-heart-pulse {
+  background-color: var(--emergency);
+}
+
+.counters .fa-users::after,
+.counters .fa-star::after,
+.counters .fa-heart-pulse::after {
+  content: " ";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--users);
+  border-radius: 12px;
+  filter: blur(15px);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.4s ease;
+}
+
+.counters .fa-star::after {
+  background-color: var(--star);
+}
+
+.counters .fa-heart-pulse::after {
+  background-color: var(--emergency);
+}
+
+.counters {
+  cursor: pointer;
+  transition: all 0.4s ease;
+  border-radius: 15px;
+  box-sizing: border-box;
+}
+
+.counters:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0.3rem 0.3rem rgba(0, 0, 0, 0.175) !important;
+}
+
+.counters:hover .fa-users::after,
+.counters:hover .fa-star::after,
+.counters:hover .fa-heart-pulse::after {
+  opacity: 0.4;
+}
+
+/* --- 7. Sidebar Icons --- */
+.fav-star {
+  color: var(--star) !important;
+  font-size: 16px;
+  width: auto !important;
+  height: auto !important;
+  background-color: transparent !important;
+  position: static !important;
+  border-radius: 0 !important;
+}
+
+.fa-heart-pulse.fav-star {
+  color: var(--emergency) !important;
+}
+
+/* --- 8. Card Action Icons (النجمة والقلب في الكروت) --- */
+[id^="favorite-icon"],
+[id^="emergency-icon"] {
+  width: auto !important;
+  height: auto !important;
+  font-size: 14px !important;
+  background-color: transparent !important;
+  position: static !important;
+  border-radius: 0 !important;
+  filter: none !important;
+  color: #6c757d !important;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+[id^="favorite-icon"].active-favorite {
+  color: var(--star) !important;
+}
+
+[id^="emergency-icon"].active-emergency {
+  color: var(--emergency) !important;
+}
+
+.fa-pen {
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+.fa-pen:hover {
+  color: var(--star);
+  transform: scale(1.1);
+}
+
+.trash-icon {
+  cursor: pointer;
+
+  /* أهم جزء للدائرة */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+
+  /* حركة ناعمة */
+  transition: all 0.2s ease-in-out;
+}
+
+.trash-icon:hover {
+  background-color: rgba(255, 215, 0, 0.2);
+  color: var(--emergency);
+  transform: scale(1.1);
+}
+
+/* --- 9. Misc --- */
+.favourites-header {
+  background-color: var(--favourites);
+}
+
+.fav-sec {
+  font-size: 11px;
+  line-height: 17px;
+}
+
+.the-card {
+  min-height: 100px;
+  align-items: center;
+}
+
+.the-card p {
+  font-size: 14px;
+}
+
+.contact-section {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  font-size: 35px;
+  border-radius: 20px;
+  background-color: #f3f4f6;
+  color: #9ca3af;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.contact-section::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 140%;
+  height: 140%;
+  background: radial-gradient(
+    circle,
+    rgba(168, 85, 247, 0.12) 0%,
+    rgba(168, 85, 247, 0) 70%
+  );
+  filter: blur(15px);
+  z-index: -1;
+  border-radius: 50%;
+}
+
+#favSecStar {
+  width: 30px !important;
+  height: 30px !important;
+
+  background-color: var(--star) !important;
+  color: white !important;
+
+  border-radius: 12px !important;
+  font-size: 20px !important;
+
+  /* تأكد إنها مش ماخدة أي padding من كلاسات تانية */
+  padding: 0 !important;
+}
+
+#emrgSecHeart {
+  width: 30px !important;
+  height: 30px !important;
+
+  background-color: var(--emergency) !important;
+  color: white !important;
+
+  border-radius: 12px !important;
+  font-size: 20px !important;
+
+  /* تأكد إنها مش ماخدة أي padding من كلاسات تانية */
+  padding: 0 !important;
+}
+
+.modal-body form label {
+  font-size: 14px;
+  color: #364153;
+  line-height: 20px;
+}
+
+.modal-body form input {
+  background-color: #f9fafb;
+}
+
+.favSecContent,
+.emrgSecContent {
+  width: 90%;
+  background-color: var(--favTextbg);
+  cursor: pointer;
+}
+
+.emrgSecContent:hover {
+  background-color: var(--emergncyHover);
+}
+
+.favSecContent:hover {
+  background-color: var(--favTextbgHover);
+}
+
+.favUserLogo {
+  width: 35px;
+  height: 35px;
+  background: linear-gradient(135deg, #6f42c1, #0d6efd);
+}
+
+.phone-icon {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  color: var(--phoneColor);
+}
+.phone-icon:hover {
+  background-color: rgba(25, 135, 116, 0.1);
+  transform: scale(1.1);
+}
